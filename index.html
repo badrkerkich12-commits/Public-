@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickShare - Share Quick Moments</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            background-color: #ff4081;
+            color: white;
+            width: 100%;
+            padding: 10px;
+            text-align: center;
+        }
+        .feed {
+            width: 100%;
+            max-width: 400px;
+            margin: 20px;
+        }
+        .post {
+            background-color: white;
+            margin-bottom: 20px;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .post img {
+            width: 100%;
+            border-radius: 5px;
+        }
+        .post p {
+            margin: 10px 0;
+        }
+        .like-btn {
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .like-btn:hover {
+            background-color: #e91e63;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>QuickShare</h1>
+        <p>Share quick moments, not videos!</p>
+    </header>
+    <div class="feed">
+        <div class="post">
+            <img src="https://via.placeholder.com/300x200?text=Sample+Image+1" alt="Sample Post">
+            <p>This is a quick thought: Enjoying a sunny day! #QuickShare</p>
+            <button class="like-btn" onclick="likePost(this)">Like (0)</button>
+        </div>
+        <div class="post">
+            <img src="https://via.placeholder.com/300x200?text=Sample+Image+2" alt="Sample Post">
+            <p>Just tried a new recipe. Yum! #Foodie</p>
+            <button class="like-btn" onclick="likePost(this)">Like (0)</button>
+        </div>
+        <div class="post">
+            <img src="https://via.placeholder.com/300x200?text=Sample+Image+3" alt="Sample Post">
+            <p>Exploring new places today. Adventure awaits! #Travel</p>
+            <button class="like-btn" onclick="likePost(this)">Like (0)</button>
+        </div>
+    </div>
+    <script>
+        function likePost(btn) {
+            let count = parseInt(btn.textContent.match(/\d+/)[0]);
+            count++;
+            btn.textContent = `Like (${count})`;
+        }
+    </script>
+</body>
+</html>
